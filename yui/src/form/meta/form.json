@@ -4,6 +4,7 @@
       "base",
       "node",
       "event",
+      "event-mouseenter",
       "moodle-core_availability-form"
     ]
   }
