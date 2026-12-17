@@ -25,7 +25,8 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'availability_proctor';
-$plugin->version = 2026111800;
-$plugin->release = 'v2.8';
-$plugin->requires = 2018111800;
+$plugin->version = 2026121600;
+$plugin->release = 'v3.0.2';
+$plugin->requires = 2019111800;
+$plugin->supported = [38, 502];
 $plugin->maturity = MATURITY_STABLE;

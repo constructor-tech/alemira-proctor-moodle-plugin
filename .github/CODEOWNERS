@@ -1,0 +1,7 @@
+# Code owners of the Constructor Proctor Moodle plugin (availability_proctor).
+#
+# Together with the branch protection on `master`, every pull request needs an
+# approving review from a code owner before it can be merged. Code owners must
+# have write access to the repository.
+
+*   @tolgayonter @Mustafaslhkayaa

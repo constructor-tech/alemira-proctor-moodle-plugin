@@ -24,6 +24,12 @@ services:
     tmpfs:
       - /var/www/html/availability/condition/proctor/dev
 
+  web405pg:
+    volumes:
+      - ..:/var/www/html/availability/condition/proctor
+    tmpfs:
+      - /var/www/html/availability/condition/proctor/dev
+
   web500:
     volumes:
       - ..:/var/www/html/availability/condition/proctor

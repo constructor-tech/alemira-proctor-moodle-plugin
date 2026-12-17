@@ -1,0 +1,81 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @copyright  2019-2026 Maksim Burnin <maksim.burnin@gmail.com>
+    @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+}}
+{{!
+    @template availability_proctor/log_filter
+
+    Filter form of the proctoring log report (course, user, status, date range).
+
+    Context variables required for this template:
+    * action - string, form action URL
+    * courses - array of {value, label, selected} options (first entry is "all courses")
+    * userquery - string, current user filter text
+    * statuses - array of {value, label, selected} options (first entry is "all statuses")
+    * ranges - array of {label, selects: [{name, options: [{value, label, selected}]}], calendarname, showcalendar}
+      for the "from" and "to" date selectors
+
+    Example context (json):
+    {
+        "action": "https://example.com/availability/condition/proctor/index.php",
+        "courses": [{"value": "", "label": "All courses", "selected": true}],
+        "userquery": "",
+        "statuses": [{"value": "", "label": "All statuses", "selected": true}],
+        "ranges": [{"label": "From date:", "selects": [{"name": "from[day]", "options": [{"value": 1, "label": "1", "selected": false}]}],
+                    "calendarname": "from[calendar]", "showcalendar": true}]
+    }
+}}
+<form class="proctorlogselecform availability-proctor-filter" action="{{action}}" method="get">
+    <div class="availability-proctor-filter-row">
+        <label for="availability-proctor-filter-course" class="accesshide">{{#str}}selectacourse, core{{/str}}</label>
+        <select id="availability-proctor-filter-course" name="courseid" class="custom-select availability-proctor-filter-control">
+            {{#courses}}
+            <option value="{{value}}"{{#selected}} selected{{/selected}}>{{label}}</option>
+            {{/courses}}
+        </select>
+        <label for="availability-proctor-filter-user" class="accesshide">{{#str}}selectauser, availability_proctor{{/str}}</label>
+        <input id="availability-proctor-filter-user" type="text" name="userquery" value="{{userquery}}"
+               placeholder="{{#str}}userquery, availability_proctor{{/str}}"
+               class="form-control availability-proctor-filter-control availability-proctor-filter-text">
+        <label for="availability-proctor-filter-status" class="accesshide">{{#str}}status, availability_proctor{{/str}}</label>
+        <select id="availability-proctor-filter-status" name="status" class="custom-select availability-proctor-filter-control">
+            {{#statuses}}
+            <option value="{{value}}"{{#selected}} selected{{/selected}}>{{label}}</option>
+            {{/statuses}}
+        </select>
+    </div>
+    {{#ranges}}
+    <div class="fdate_selector availability-proctor-filter-row">
+        <span class="availability-proctor-filter-datelabel">{{label}}</span>
+        {{#selects}}
+        <select name="{{name}}" class="custom-select availability-proctor-filter-control">
+            {{#options}}
+            <option value="{{value}}"{{#selected}} selected{{/selected}}>{{label}}</option>
+            {{/options}}
+        </select>
+        {{/selects}}
+        {{#showcalendar}}
+        <a href="#" title="{{#str}}calendar, calendar{{/str}}" class="visibleifjs" name="{{calendarname}}">
+            {{#pix}}i/calendar, moodle, {{#str}}calendar, calendar{{/str}}{{/pix}}
+        </a>
+        {{/showcalendar}}
+    </div>
+    {{/ranges}}
+    <input type="submit" value="{{#str}}apply_filter, availability_proctor{{/str}}" class="btn btn-secondary">
+</form>

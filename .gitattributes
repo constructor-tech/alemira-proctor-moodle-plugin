@@ -1,0 +1,20 @@
+# Development and build files that must not end up in the plugin release
+# archive (`git archive` honours export-ignore). utils/release.py applies the
+# same list through IGNORE_PATHS / IGNORE_SUFFIXES.
+.claude/ export-ignore
+.github/ export-ignore
+.cursor/ export-ignore
+.vscode/ export-ignore
+.editorconfig export-ignore
+.gitattributes export-ignore
+.gitignore export-ignore
+branding/ export-ignore
+dev/ export-ignore
+releases/ export-ignore
+tests/ export-ignore
+utils/ export-ignore
+Dockerfile export-ignore
+Makefile export-ignore
+package.json export-ignore
+package-lock.json export-ignore
+yui/build/**/*-coverage.js export-ignore

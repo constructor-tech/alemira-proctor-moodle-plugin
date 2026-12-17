@@ -1,7 +1,41 @@
+# Dependencies and generated artifacts.
 node_modules
+/vendor/
 package-lock.json
+/composer.lock
 releases
+/coverage/
+/.nyc_output/
+/.phpunit.cache/
+/.phpunit.result.cache
+__pycache__/
+*.py[cod]
+
+# Local configuration and secrets.
+.env
+.env.*
+!/.env.example
+
+# Editor and operating-system files.
 .DS_Store
+Thumbs.db
 .cursor
+/.idea/
+*.swp
+*.swo
+
+# Claude Code: local state stays untracked, the shared project commands are tracked.
+.claude/*
+!.claude/commands/
+!.claude/commands/**
+CLAUDE.local.md
+
+# Internal work that must not be committed or released.
+/ci/
+/mylocal/
 openspec
+/plans
+AGENTS.md
+
+# Local Moodle source clones and persistent development state.
 dev/.moodle
